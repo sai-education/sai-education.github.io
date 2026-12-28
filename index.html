@@ -378,7 +378,7 @@
           <span class="date-text" id="current-date">Loading date...</span>
           <span class="gems-badge" id="top-gems-display">💎 0 Gems</span>
         </div>
-        <div id="dashboard-avatar" class="avatar-circle" onclick="window.location.href='profile.html'" title="View Profile" style="cursor:pointer;"></div>
+<div id="dashboard-avatar" class="avatar-circle" onclick="window.location.href='profile.html'" title="View Profile"></div>
 <span class="profile-name" id="profile-name-label">Sai</span>
 <button type="button" onclick="logout()" class="logout-btn">Log Out</button>
         </div>
@@ -525,6 +525,11 @@ if (topGemsEl) topGemsEl.textContent = formattedGems + " Gems";
   document.getElementById("accuracy-display").textContent = accuracy + "%";
   document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
 });
+// Put logout() right here, OUTSIDE the }); above!
+function logout() {
+  localStorage.removeItem("saiPrepProfile");
+  window.location.href = "index.html"; // Replace with your login page filename if different
+}
 </script>
 
 <script src="avatars.js"></script>
