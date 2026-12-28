@@ -527,8 +527,8 @@ if (topGemsEl) topGemsEl.textContent = formattedGems + " Gems";
 });
 // Put logout() right here, OUTSIDE the }); above!
 function logout() {
-  localStorage.removeItem("saiPrepProfile");
-  window.location.href = "index.html"; // Replace with your login page filename if different
+  localStorage.clear();
+  window.location.href = "index.html";
 }
 </script>
 
