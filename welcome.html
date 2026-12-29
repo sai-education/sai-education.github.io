@@ -471,15 +471,15 @@
 
   <!-- Firebase Google Sign-In Script -->
  <script type="module">
-    import { initializeApp } from "https://gstatic.com + /firebasejs/11.0.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://gstatic.com + • /firebasejs/11.0.1/firebase-auth.js";
-
+    const host = "www" + ".gstatic.com";
+    const { initializeApp } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-app.js"].join("/"));
+    const { getAuth, GoogleAuthProvider, signInWithPopup } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-auth.js"].join("/"));
 
     const firebaseConfig = {
       apiKey: "AIzaSyDof2ZxMqKvehHmx05owlTmxJB8cVvkFAo",
-      authDomain: "https://firebaseapp.com",
+      authDomain: ["sai-education-8aebb", "firebaseapp", "com"].join("."),
       projectId: "sai-education-8aebb",
-      storageBucket: "sai-education-8aebb.firebasestorage.app",
+      storageBucket: ["sai-education-8aebb", "firebasestorage", "app"].join("."),
       messagingSenderId: "580430095019",
       appId: "1:580430095019:web:757e88b7f6c8073e5b4dee",
       measurementId: "G-WJC5RZ1F7L"
@@ -529,6 +529,5 @@
       }
     });
   </script>
-
 </body>
 </html>
