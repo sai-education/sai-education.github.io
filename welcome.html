@@ -5,12 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welcome to SAI Education</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
@@ -21,250 +16,68 @@
     padding: 20px;
     position: relative;
   }
-
   .admin-login-btn {
-    position: fixed;
-    top: 20px;
-    right: 24px;
-    background: #ffffff;
-    color: #374151;
-    border: 1px solid #d1d5db;
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    transition: all 0.2s;
+    position: fixed; top: 20px; right: 24px; background: #ffffff; color: #374151;
+    border: 1px solid #d1d5db; padding: 9px 16px; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); transition: all 0.2s;
   }
-
-  .admin-login-btn:hover {
-    background: #f9fafb;
-    border-color: #9ca3af;
-  }
-
+  .admin-login-btn:hover { background: #f9fafb; border-color: #9ca3af; }
   .auth-card {
-    background: #ffffff;
-    max-width: 420px;
-    width: 100%;
-    padding: 38px 32px;
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-    text-align: center;
+    background: #ffffff; max-width: 420px; width: 100%; padding: 38px 32px;
+    border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); text-align: center;
   }
-
-  .auth-card h1 {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 8px;
-    line-height: 1.25;
-  }
-
-  .auth-subtitle {
-    color: #6b7280;
-    font-size: 0.92rem;
-    margin-bottom: 22px;
-  }
-
+  .auth-card h1 { font-size: 1.75rem; font-weight: 800; color: #111827; margin-bottom: 8px; line-height: 1.25; }
+  .auth-subtitle { color: #6b7280; font-size: 0.92rem; margin-bottom: 22px; }
   .auth-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background: #f3f4f6;
-    padding: 5px;
-    border-radius: 10px;
-    margin-bottom: 22px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f3f4f6;
+    padding: 5px; border-radius: 10px; margin-bottom: 22px;
   }
-
   .auth-tab-btn {
-    border: none;
-    background: transparent;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #4b5563;
-    cursor: pointer;
-    transition: all 0.2s;
+    border: none; background: transparent; padding: 10px; border-radius: 8px;
+    font-weight: 700; font-size: 0.95rem; color: #4b5563; cursor: pointer; transition: all 0.2s;
   }
-
-  .auth-tab-btn.active {
-    background: #ffffff;
-    color: #1d4ed8;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
-
-  .form-group {
-    text-align: left;
-    margin-bottom: 16px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #374151;
-    margin-bottom: 6px;
-  }
-
+  .auth-tab-btn.active { background: #ffffff; color: #1d4ed8; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+  .form-group { text-align: left; margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: #374151; margin-bottom: 6px; }
   .form-group input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color 0.2s;
+    width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px;
+    font-size: 0.95rem; outline: none; transition: border-color 0.2s;
   }
-
-  .form-group input:focus {
-    border-color: #2563eb;
-  }
-
+  .form-group input:focus { border-color: #2563eb; }
   .primary-auth-btn {
-    width: 100%;
-    background: #1d4ed8;
-    color: #ffffff;
-    border: none;
-    padding: 13px;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 4px;
-    transition: background 0.2s;
+    width: 100%; background: #1d4ed8; color: #ffffff; border: none; padding: 13px;
+    border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 4px;
   }
-
-  .primary-auth-btn:hover {
-    background: #1e40af;
-  }
-
-  .divider {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: #9ca3af;
-    font-size: 0.82rem;
-    margin: 18px 0;
-  }
-
-  .divider::before,
-  .divider::after {
-    content: "";
-    flex: 1;
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-  .divider span {
-    padding: 0 10px;
-  }
-
+  .primary-auth-btn:hover { background: #1e40af; }
+  .divider { display: flex; align-items: center; text-align: center; color: #9ca3af; font-size: 0.82rem; margin: 18px 0; }
+  .divider::before, .divider::after { content: ""; flex: 1; border-bottom: 1px solid #e5e7eb; }
+  .divider span { padding: 0 10px; }
   .gmail-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #ffffff;
-    color: #374151;
-    border: 1px solid #d1d5db;
-    padding: 11px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #ffffff; color: #374151; border: 1px solid #d1d5db; padding: 11px;
+    border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
   }
-
-  .gmail-btn:hover {
-    background: #f9fafb;
-  }
-
-  .forgot-link {
-    display: inline-block;
-    margin-top: 14px;
-    font-size: 0.85rem;
-    color: #2563eb;
-    text-decoration: none;
-    cursor: pointer;
-    background: none;
-    border: none;
-  }
-
-  .forgot-link:hover {
-    text-decoration: underline;
-  }
-
-  .auth-msg {
-    font-size: 0.85rem;
-    margin-top: 10px;
-    font-weight: 600;
-  }
-
+  .gmail-btn:hover { background: #f9fafb; }
+  .forgot-link { display: inline-block; margin-top: 14px; font-size: 0.85rem; color: #2563eb; cursor: pointer; background: none; border: none; }
+  .forgot-link:hover { text-decoration: underline; }
+  .auth-msg { font-size: 0.85rem; margin-top: 10px; font-weight: 600; }
   .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(17, 24, 39, 0.55);
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 20px;
+    display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55);
+    align-items: center; justify-content: center; z-index: 1000; padding: 20px;
   }
-
-  .modal-overlay.active {
-    display: flex;
-  }
-
+  .modal-overlay.active { display: flex; }
   .modal-box {
-    background: #ffffff;
-    max-width: 360px;
-    width: 100%;
-    padding: 28px 24px;
-    border-radius: 14px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
-    position: relative;
-    text-align: center;
+    background: #ffffff; max-width: 360px; width: 100%; padding: 28px 24px;
+    border-radius: 14px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18); position: relative; text-align: center;
   }
-
-  .modal-box h2 {
-    font-size: 1.3rem;
-    color: #111827;
-    margin-bottom: 6px;
-  }
-
-  .modal-box p {
-    font-size: 0.88rem;
-    color: #6b7280;
-    margin-bottom: 18px;
-  }
-
-  .close-modal-btn {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    background: none;
-    border: none;
-    font-size: 1.3rem;
-    color: #9ca3af;
-    cursor: pointer;
-  }
-
-  .close-modal-btn:hover {
-    color: #111827;
-  }
-
-  #adminError {
-    display: none;
-    color: #dc2626;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-top: 10px;
-  }
+  .modal-box h2 { font-size: 1.3rem; color: #111827; margin-bottom: 6px; }
+  .modal-box p { font-size: 0.88rem; color: #6b7280; margin-bottom: 18px; }
+  .close-modal-btn { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.3rem; color: #9ca3af; cursor: pointer; }
+  #adminError { display: none; color: #dc2626; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
 </style>
 </head>
-<body>
+ <body>
 
   <button type="button" id="openAdminBtn" class="admin-login-btn">Admin Login</button>
 
@@ -334,146 +147,11 @@
       </form>
     </div>
   </div>
-
-  <!-- Standard Auth & Admin Script -->
-  <script>
-    const ADMIN_PASSWORD = "admin";
-
-    const isLoggedIn = localStorage.getItem("saiPrepLoggedIn");
-    if (isLoggedIn === "true") {
-      window.location.replace("index.html");
-    }
-
-    const adminModal = document.getElementById("adminModal");
-    const openAdminBtn = document.getElementById("openAdminBtn");
-    const closeAdminBtn = document.getElementById("closeAdminBtn");
-    const adminPasswordInput = document.getElementById("adminPasswordInput");
-    const adminError = document.getElementById("adminError");
-
-    openAdminBtn.addEventListener("click", () => {
-      adminError.style.display = "none";
-      adminPasswordInput.value = "";
-      adminModal.classList.add("active");
-      adminPasswordInput.focus();
-    });
-
-    closeAdminBtn.addEventListener("click", () => {
-      adminModal.classList.remove("active");
-    });
-
-    document.getElementById("adminLoginForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-      if (adminPasswordInput.value === ADMIN_PASSWORD) {
-        sessionStorage.setItem("saiPrepAdminAuth", "true");
-        window.location.href = "admin.html";
-      } else {
-        adminError.style.display = "block";
-      }
-    });
-
-    function switchAuthTab(tab) {
-      const loginForm = document.getElementById("loginForm");
-      const signupForm = document.getElementById("signupForm");
-      const tabLogin = document.getElementById("tab-login");
-      const tabSignup = document.getElementById("tab-signup");
-
-      document.getElementById("login-msg").textContent = "";
-      document.getElementById("signup-msg").textContent = "";
-
-      if (tab === "login") {
-        loginForm.style.display = "block";
-          signupForm.style.display = "none";
-        tabLogin.classList.add("active");
-        tabSignup.classList.remove("active");
-      } else {
-        loginForm.style.display = "none";
-        signupForm.style.display = "block";
-        tabSignup.classList.add("active");
-        tabLogin.classList.remove("active");
-      }
-    }
-
-    function handleSignup(event) {
-      event.preventDefault();
-      const username = document.getElementById("signup-username").value.trim();
-      const password = document.getElementById("signup-password").value;
-      const msgEl = document.getElementById("signup-msg");
-
-      let allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
-      const exists = allStudents.some(s => s.name.toLowerCase() === username.toLowerCase());
-
-      if (exists) {
-        msgEl.style.color = "#dc2626";
-        msgEl.textContent = "That username already exists. Please log in.";
-        return;
-      }
-
-      const userProfile = {
-        name: username,
-        password: password,
-        grade: "Student",
-        points: parseInt(localStorage.getItem("totalPoints") || "0", 10),
-        gems: parseInt(localStorage.getItem("totalGems") || "0", 10)
-      };
-
-      allStudents.push(userProfile);
-      localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
-      localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
-      localStorage.setItem("saiPrepLoggedIn", "true");
-
-      window.location.href = "index.html";
-    }
-
-    function handleLogin(event) {
-      event.preventDefault();
-      const username = document.getElementById("login-username").value.trim();
-      const password = document.getElementById("login-password").value;
-      const msgEl = document.getElementById("login-msg");
-
-      const allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
-      const matchedUser = allStudents.find(
-        s => s.name.toLowerCase() === username.toLowerCase() && s.password === password
-      );
-
-      if (!matchedUser) {
-        msgEl.style.color = "#dc2626";
-        msgEl.textContent = "Incorrect username or password.";
-        return;
-      }
-
-      localStorage.setItem("saiPrepProfile", JSON.stringify(matchedUser));
-      localStorage.setItem("saiPrepLoggedIn", "true");
-      window.location.href = "index.html";
-    }
-
-    function handleForgotPassword() {
-      const username = prompt("Enter your username to reset your password:");
-      if (!username) return;
-
-      let allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
-      const userIndex = allStudents.findIndex(
-        s => s.name.toLowerCase() === username.trim().toLowerCase()
-      );
-
-      if (userIndex === -1) {
-        alert("No account found with that username.");
-        return;
-      }
-
-      const newPass = prompt("Enter your new password:");
-      if (!newPass) return;
-
-      allStudents[userIndex].password = newPass;
-      localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
-      alert("Password updated! You can now log in.");
-    }
-  </script>
-
-  <!-- Firebase Google Sign-In Script -->
- <script type="module">
+  <script type="module">
     const host = "www" + ".gstatic.com";
     const { initializeApp } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-app.js"].join("/"));
     const { getAuth, GoogleAuthProvider, signInWithPopup } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-auth.js"].join("/"));
+    const { getFirestore, doc, getDoc, setDoc, updateDoc } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-firestore.js"].join("/"));
 
     const firebaseConfig = {
       apiKey: "AIzaSyDof2ZxMqKvehHmx05owlTmxJB8cVvkFAo",
@@ -487,43 +165,171 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+
+    if (localStorage.getItem("saiPrepLoggedIn") === "true") {
+      window.location.replace("index.html");
+    }
+
+    const adminModal = document.getElementById("adminModal");
+    const adminPasswordInput = document.getElementById("adminPasswordInput");
+    const adminError = document.getElementById("adminError");
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      adminError.style.display = "none";
+      adminPasswordInput.value = "";
+      adminModal.classList.add("active");
+      adminPasswordInput.focus();
+    });
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      adminModal.classList.remove("active");
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (adminPasswordInput.value === "admin") {
+        sessionStorage.setItem("saiPrepAdminAuth", "true");
+        window.location.href = "admin.html";
+      } else {
+        adminError.style.display = "block";
+      }
+    });
+
+    window.switchAuthTab = function(tab) {
+      document.getElementById("login-msg").textContent = "";
+      document.getElementById("signup-msg").textContent = "";
+      if (tab === "login") {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("signupForm").style.display = "none";
+        document.getElementById("tab-login").classList.add("active");
+        document.getElementById("tab-signup").classList.remove("active");
+      } else {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("signupForm").style.display = "block";
+        document.getElementById("tab-signup").classList.add("active");
+        document.getElementById("tab-login").classList.remove("active");
+      }
+    };
+
+    function makeDocId(id) {
+      return id.toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
+    }
+
+    window.handleSignup = async function(event) {
+      event.preventDefault();
+      const username = document.getElementById("signup-username").value.trim();
+      const password = document.getElementById("signup-password").value;
+      const msgEl = document.getElementById("signup-msg");
+      msgEl.style.color = "#2563eb";
+      msgEl.textContent = "Creating account...";
+
+      try {
+        const docId = makeDocId(username);
+        const studentRef = doc(db, "students", docId);
+        const snap = await getDoc(studentRef);
+        if (snap.exists()) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "That username already exists. Please log in.";
+          return;
+        }
+        const profile = {
+          id: docId,
+          name: username,
+          password: password,
+          grade: "Student",
+          points: parseInt(localStorage.getItem("totalPoints") || "0", 10),
+          gems: parseInt(localStorage.getItem("totalGems") || "0", 10),
+          progress: { math: 0, ela: 0, science: 0, history: 0, spellingVocabulary: 0 },
+          lastVisited: new Date().toISOString()
+        };
+        await setDoc(studentRef, profile);
+        localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
+        localStorage.setItem("saiPrepLoggedIn", "true");
+        window.location.href = "index.html";
+      } catch (err) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Error: " + err.message;
+      }
+    };
+
+    window.handleLogin = async function(event) {
+      event.preventDefault();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      const msgEl = document.getElementById("login-msg");
+      msgEl.style.color = "#2563eb";
+      msgEl.textContent = "Logging in...";
+
+      try {
+        const docId = makeDocId(username);
+        const studentRef = doc(db, "students", docId);
+        const snap = await getDoc(studentRef);
+        if (!snap.exists() || snap.data().password !== password) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "Incorrect username or password.";
+          return;
+        }
+        const profile = snap.data();
+        profile.lastVisited = new Date().toISOString();
+        await updateDoc(studentRef, { lastVisited: profile.lastVisited });
+        localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
+        localStorage.setItem("saiPrepLoggedIn", "true");
+        window.location.href = "index.html";
+      } catch (err) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Error: " + err.message;
+      }
+    };
+
+    window.handleForgotPassword = async function() {
+      const username = prompt("Enter your username to reset your password:");
+      if (!username) return;
+      const studentRef = doc(db, "students", makeDocId(username.trim()));
+      const snap = await getDoc(studentRef);
+      if (!snap.exists()) return alert("No account found with that username.");
+      const newPass = prompt("Enter your new password:");
+      if (!newPass) return;
+      await updateDoc(studentRef, { password: newPass });
+      alert("Password updated! You can now log in.");
+    };
 
     document.getElementById("gmailLoginBtn").addEventListener("click", async () => {
       const msgEl = document.getElementById("login-msg");
       msgEl.textContent = "";
-
       try {
         const result = await signInWithPopup(auth, provider);
         const user = result.user;
-
         const cleanEmail = user.email.toLowerCase();
         const displayName = user.displayName || cleanEmail.split("@")[0];
+        const docId = makeDocId(cleanEmail);
+        const studentRef = doc(db, "students", docId);
+        const snap = await getDoc(studentRef);
 
-        let allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
-        let userProfile = allStudents.find(s => s.email === cleanEmail);
-
-        if (!userProfile) {
-          userProfile = {
+        let profile;
+        if (!snap.exists()) {
+          profile = {
+            id: docId,
             name: displayName,
             email: cleanEmail,
             grade: "Student",
             points: parseInt(localStorage.getItem("totalPoints") || "0", 10),
             gems: parseInt(localStorage.getItem("totalGems") || "0", 10),
+            progress: { math: 0, ela: 0, science: 0, history: 0, spellingVocabulary: 0 },
             lastVisited: new Date().toISOString()
           };
-          allStudents.push(userProfile);
+          await setDoc(studentRef, profile);
         } else {
-          userProfile.lastVisited = new Date().toISOString();
+          profile = snap.data();
+          profile.lastVisited = new Date().toISOString();
+          await updateDoc(studentRef, { lastVisited: profile.lastVisited });
         }
 
-        localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
-        localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
+        localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
         localStorage.setItem("saiPrepLoggedIn", "true");
-
         window.location.href = "index.html";
       } catch (error) {
-        console.error("Google Login Error:", error);
         msgEl.style.color = "#dc2626";
         msgEl.textContent = "Google sign-in failed: " + error.message;
       }
