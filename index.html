@@ -462,10 +462,32 @@
 </section>
   </main>
 
-  <script>
-    window.addEventListener("DOMContentLoaded", function() {
+  <script src="avatars.js"></script>
+  <script type="module">
+    const host = "www" + ".gstatic.com";
+    const { initializeApp } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-app.js"].join("/"));
+    const { getFirestore, doc, setDoc } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-firestore.js"].join("/"));
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDof2ZxMqKvehHmx05owlTmxJB8cVvkFAo",
+      authDomain: ["sai-education-8aebb", "firebaseapp", "com"].join("."),
+      projectId: "sai-education-8aebb",
+      storageBucket: ["sai-education-8aebb", "firebasestorage", "app"].join("."),
+      messagingSenderId: "580430095019",
+      appId: "1:580430095019:web:757e88b7f6c8073e5b4dee",
+      measurementId: "G-WJC5RZ1F7L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function makeDocId(id) {
+      return id.toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
+    }
+
+    async function syncHomepageAndFirebase() {
       // Remove any stray top-level links if present
-      document.querySelectorAll("body > a").forEach(function(link) { link.remove(); });
+      document.querySelectorAll("body > a").forEach((link) => link.remove());
 
       // Display today's date
       const dateEl = document.getElementById("current-date");
@@ -478,7 +500,6 @@
         });
       }
 
-      // Load student profile stats (Points, Accuracy, Gems, Name)
       const profileRaw = localStorage.getItem("saiPrepProfile");
       if (!profileRaw) return;
 
@@ -489,88 +510,88 @@
       const totalCorrect = profile.totalCorrect || 0;
       const totalAnswered = profile.totalAnswered || 0;
       const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
-// Update Name & Avatar
-const welcomeEl = document.getElementById("welcome-heading");
-if (welcomeEl) welcomeEl.textContent = "Welcome " + studentName;
 
-const profileNameEl = document.getElementById("profile-name-label");
-if (profileNameEl) profileNameEl.textContent = studentName;
+      // Update Name & Avatar
+      const welcomeEl = document.getElementById("welcome-heading");
+      if (welcomeEl) welcomeEl.textContent = "Welcome " + studentName;
 
-const avatarEl = document.getElementById("dashboard-avatar");
-if (avatarEl) {
-  const savedProfile = JSON.parse(localStorage.getItem("saiPrepProfile")) || {};
-  if (savedProfile.avatarIcon) {
-    avatarEl.textContent = savedProfile.avatarIcon;
-  } else {
-    avatarEl.textContent = (studentName || "S").charAt(0).toUpperCase();
-  }
-}
+      const profileNameEl = document.getElementById("profile-name-label");
+      if (profileNameEl) profileNameEl.textContent = studentName;
 
-// Update Points Box
-const pointsEl = document.getElementById("points-display");
-if (pointsEl) pointsEl.textContent = points;
+      const avatarEl = document.getElementById("dashboard-avatar");
+      if (avatarEl) {
+        if (profile.avatarIcon) {
+          avatarEl.textContent = profile.avatarIcon;
+        } else {
+          avatarEl.textContent = (studentName || "S").charAt(0).toUpperCase();
+        }
+      }
 
-// Update Gems Displays
-let syncedGems = parseInt(localStorage.getItem("userGems"), 10);
-if (isNaN(syncedGems)) syncedGems = gems;
-const formattedGems = "💎 " + syncedGems.toLocaleString();
+      // Apply equipped avatar from avatars.js if available
+      if (typeof getAvatarData === "function" && typeof AVATARS !== "undefined") {
+        const data = getAvatarData();
+        const equippedBolt = data.equipped ? AVATARS[data.equipped] : null;
+        if (equippedBolt) {
+          const sidebarLogo = document.getElementById("sidebar-bolt-logo");
+          if (sidebarLogo) {
+            sidebarLogo.style.background = equippedBolt.bg;
+            sidebarLogo.innerHTML = equippedBolt.svg;
+          }
+          if (avatarEl) {
+            avatarEl.style.background = equippedBolt.bg;
+            avatarEl.innerHTML = equippedBolt.svg;
+          }
+        }
+      }
 
-const gemsEl = document.getElementById("gems-display");
-if (gemsEl) gemsEl.textContent = formattedGems;
+      // Update Points Box
+      const pointsEl = document.getElementById("points-display");
+      if (pointsEl) pointsEl.textContent = points;
 
-const topGemsEl = document.getElementById("top-gems-display");
-if (topGemsEl) topGemsEl.textContent = formattedGems + " Gems";
+      // Update Gems Displays
+      let syncedGems = parseInt(localStorage.getItem("userGems"), 10);
+      if (isNaN(syncedGems)) syncedGems = gems;
+      const formattedGems = "💎 " + syncedGems.toLocaleString();
 
-  // Update Accuracy Box & Subtext
-  document.getElementById("accuracy-display").textContent = accuracy + "%";
-  document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
-});
-// Put logout() right here, OUTSIDE the }); above!
-function logout() {
-  localStorage.clear();
-  window.location.href = "index.html";
-}
-</script>
+      const gemsEl = document.getElementById("gems-display");
+      if (gemsEl) gemsEl.textContent = formattedGems;
 
-<script src="avatars.js"></script>
-<script>
-  function renderDashboardAvatar() {
-    const data = getAvatarData();
-    const equippedBolt = data.equipped ? AVATARS[data.equipped] : null;
-    if (!equippedBolt) return;
+      const topGemsEl = document.getElementById("top-gems-display");
+      if (topGemsEl) topGemsEl.textContent = formattedGems + " Gems";
 
-    // 1. Update the main SAI Education sidebar logo
-    const sidebarLogo = document.getElementById('sidebar-bolt-logo');
-    if (sidebarLogo) {
-      sidebarLogo.style.background = equippedBolt.bg;
-      sidebarLogo.innerHTML = equippedBolt.svg;
+      // Update Accuracy Box & Subtext
+      document.getElementById("accuracy-display").textContent = accuracy + "%";
+      document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
+
+      // Sync latest stats, progress, and active timestamp to Firebase Firestore
+      try {
+        const docId = profile.id || makeDocId(profile.email || studentName);
+        profile.id = docId;
+        profile.gems = syncedGems;
+        profile.lastVisited = new Date().toISOString();
+        localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
+
+        await setDoc(doc(db, "students", docId), {
+          id: docId,
+          name: studentName,
+          grade: profile.grade || "Student",
+          points: points,
+          gems: syncedGems,
+          progress: profile.progress || { math: 0, ela: 0, science: 0, history: 0, spellingVocabulary: 0 },
+          lastVisited: profile.lastVisited
+        }, { merge: true });
+      } catch (err) {
+        console.error("Failed to sync homepage progress to Firebase:", err);
+      }
     }
 
-    // 2. Update the top-right profile avatar circle
-    const profileAvatar = document.getElementById('dashboard-avatar');
-    if (profileAvatar) {
-      profileAvatar.style.background = equippedBolt.bg;
-      profileAvatar.innerHTML = equippedBolt.svg;
-    }
-  }
+    window.logout = function() {
+      localStorage.removeItem("saiPrepProfile");
+      localStorage.removeItem("saiPrepLoggedIn");
+      window.location.href = "welcome.html";
+    };
 
-  document.addEventListener('DOMContentLoaded', renderDashboardAvatar);
-</script>
+    syncHomepageAndFirebase();
+  </script>
 </body>
 </html>
-  
-     
-    
-     
-   
-
-   
-  
-
-          
-  
-   
-
-      
-         
-        
