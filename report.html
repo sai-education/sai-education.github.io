@@ -19,7 +19,6 @@
       color: #e2e8f0;
     }
 
-    /* Top Popup Banner */
     #top-popup {
       position: fixed;
       top: -80px;
@@ -36,16 +35,9 @@
       font-size: 16px;
     }
 
-    #top-popup.show {
-      top: 24px;
-    }
+    #top-popup.show { top: 24px; }
+    #top-popup.error { background-color: #ef4444; color: #ffffff; }
 
-    #top-popup.error {
-      background-color: #ef4444;
-      color: #ffffff;
-    }
-
-    /* Sidebar */
     .sidebar {
       width: 240px;
       background-color: #111622;
@@ -75,18 +67,9 @@
       font-size: 24px;
     }
 
-    .brand-title {
-      color: #60a5fa;
-      font-weight: 700;
-      font-size: 18px;
-    }
+    .brand-title { color: #60a5fa; font-weight: 700; font-size: 18px; }
 
-    .nav-links {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .nav-links { display: flex; flex-direction: column; gap: 8px; }
     .nav-links a {
       text-decoration: none;
       color: #94a3b8;
@@ -96,31 +79,11 @@
       font-size: 15px;
       transition: background 0.2s, color 0.2s;
     }
+    .nav-links a:hover { background-color: #1e293b; color: #f8fafc; }
+    .nav-links a.active { background-color: #1e293b; color: #60a5fa; font-weight: 600; }
 
-    .nav-links a:hover {
-      background-color: #1e293b;
-      color: #f8fafc;
-    }
-
-    .nav-links a.active {
-      background-color: #1e293b;
-      color: #60a5fa;
-      font-weight: 600;
-    }
-
-    /* Main Content */
-    .main-content {
-      flex: 1;
-      padding: 48px;
-      max-width: 800px;
-    }
-
-    h1 {
-      color: #60a5fa;
-      font-size: 32px;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
-    }
+    .main-content { flex: 1; padding: 48px; max-width: 800px; }
+    h1 { color: #60a5fa; font-size: 32px; margin-bottom: 20px; letter-spacing: 0.5px; }
 
     .concern-card {
       background-color: #151b28;
@@ -142,15 +105,8 @@
       outline: none;
       transition: border-color 0.2s;
     }
-
-    textarea:focus {
-      border-color: #60a5fa;
-    }
-
-    textarea:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    textarea:focus { border-color: #60a5fa; }
+    textarea:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .footer-row {
       display: flex;
@@ -159,10 +115,7 @@
       margin-top: 14px;
     }
 
-    .limit-text {
-      color: #94a3b8;
-      font-size: 14px;
-    }
+    .limit-text { color: #94a3b8; font-size: 14px; }
 
     button {
       background-color: #2563eb;
@@ -175,23 +128,14 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-
-    button:hover:not(:disabled) {
-      background-color: #3b82f6;
-    }
-
-    button:disabled {
-      background-color: #334155;
-      cursor: not-allowed;
-    }
+    button:hover:not(:disabled) { background-color: #3b82f6; }
+    button:disabled { background-color: #334155; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
-  <!-- Top Notification Popup -->
   <div id="top-popup">Your concern has been sent to the admin.</div>
 
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="brand">
       <div class="logo-box">⚡</div>
@@ -200,7 +144,7 @@
     <nav class="nav-links">
       <a href="index.html">Homepage</a>
       <a href="course.html">Courses</a>
-       <a href="shop.html">Gem Shop</a>
+      <a href="shop.html">Gem Shop</a>
       <a href="progress.html">Progress</a>
       <a href="info.html">Help Center & Info</a>
       <a href="report.html" class="active">Report Problems</a>
@@ -208,7 +152,6 @@
     </nav>
   </aside>
 
-  <!-- Main Content -->
   <main class="main-content">
     <h1>CONCERNS</h1>
 
@@ -220,8 +163,24 @@
       </div>
     </div>
   </main>
+   <script type="module">
+    const host = "www" + ".gstatic.com";
+    const { initializeApp } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-app.js"].join("/"));
+    const { getFirestore, collection, addDoc } = await import(["https:/", host, "firebasejs", "11.0.1", "firebase-firestore.js"].join("/"));
 
-  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDof2ZxMqKvehHmx05owlTmxJB8cVvkFAo",
+      authDomain: ["sai-education-8aebb", "firebaseapp", "com"].join("."),
+      projectId: "sai-education-8aebb",
+      storageBucket: ["sai-education-8aebb", "firebasestorage", "app"].join("."),
+      messagingSenderId: "580430095019",
+      appId: "1:580430095019:web:757e88b7f6c8073e5b4dee",
+      measurementId: "G-WJC5RZ1F7L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const MAX_SUBMISSIONS = 10;
     const box = document.getElementById("concern-box");
     const submitBtn = document.getElementById("submit-btn");
@@ -234,8 +193,7 @@
 
     function updateUI() {
       const count = getSubmissionCount();
-      remainingText.textContent = `Submissions used: ${count} / ${MAX_SUBMISSIONS}`;
-
+      remainingText.textContent = "Submissions used: " + count + " / " + MAX_SUBMISSIONS;
       if (count >= MAX_SUBMISSIONS) {
         box.disabled = true;
         box.placeholder = "You have reached the maximum limit of 10 concern submissions.";
@@ -246,57 +204,49 @@
     function showPopup(message, isError = false) {
       popup.textContent = message;
       popup.className = isError ? "show error" : "show";
-      setTimeout(() => {
-        popup.className = "";
-      }, 3500);
+      setTimeout(() => { popup.className = ""; }, 3500);
     }
 
-    function submitConcern() {
+    window.submitConcern = async function() {
       const count = getSubmissionCount();
-      if (count >= MAX_SUBMISSIONS) {
-        showPopup("Maximum limit of 10 submissions reached.", true);
-        return;
-      }
+      if (count >= MAX_SUBMISSIONS) return showPopup("Maximum limit of 10 submissions reached.", true);
 
       const message = box.value.trim();
-      if (!message) {
-        showPopup("Please type a concern before submitting.", true);
-        return;
+      if (!message) return showPopup("Please type a concern before submitting.", true);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        const profile = JSON.parse(localStorage.getItem("saiPrepProfile") || "{}");
+        await addDoc(collection(db, "concerns"), {
+          student: profile.name || "Student",
+          text: message,
+          time: new Date().toLocaleString(),
+          createdAt: Date.now(),
+          read: false
+        });
+
+        localStorage.setItem("saiPrepConcernCount", (count + 1).toString());
+        box.value = "";
+        showPopup("Your concern has been sent to the admin.");
+      } catch (err) {
+        showPopup("Error sending concern: " + err.message, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit (or press Enter)";
+        updateUI();
       }
+    };
 
-      // Grab student profile if available
-      const profile = JSON.parse(localStorage.getItem("saiPrepProfile") || "{}");
-      const studentName = profile.name || "Student";
-
-      // Load existing concerns for admin.html
-      const concerns = JSON.parse(localStorage.getItem("saiPrepConcerns") || "[]");
-      concerns.unshift({
-        id: Date.now(),
-        student: studentName,
-        text: message,
-        time: new Date().toLocaleString(),
-        read: false
-      });
-
-      // Save updated concerns and increment user's submission counter
-      localStorage.setItem("saiPrepConcerns", JSON.stringify(concerns));
-      localStorage.setItem("saiPrepConcernCount", (count + 1).toString());
-
-      box.value = "";
-      updateUI();
-      showPopup("Your concern has been sent to the admin.");
-    }
-
-    // Submit when pressing Enter (Shift+Enter allows a new line)
-    box.addEventListener("keydown", function (event) {
+    box.addEventListener("keydown", function(event) {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
-        submitConcern();
+        window.submitConcern();
       }
     });
 
     updateUI();
   </script>
-
 </body>
 </html>
