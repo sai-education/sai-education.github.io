@@ -248,19 +248,25 @@
   <script>
     // Sync gems across both localStorage.userGems and saiPrepProfile.gems
     function loadUserGems() {
-      let profile = null;
-      try {
-        profile = JSON.parse(localStorage.getItem('saiPrepProfile'));
-      } catch (e) {}
+  let profile = null;
+  try {
+    profile = JSON.parse(localStorage.getItem('saiPrepProfile'));
+  } catch (e) {}
 
-      let gems = parseInt(localStorage.getItem('userGems'), 10);
-      if (isNaN(gems)) {
-        gems = (profile && typeof profile.gems === 'number') ? profile.gems : 0;
-      } else if (profile && typeof profile.gems === 'number' && profile.gems > gems) {
-        gems = profile.gems;
-      }
-      return gems;
-    }
+  // Check if the username is Sai Julakanty (case-insensitive)
+  if (profile && profile.name && profile.name.trim().toLowerCase() === 'sai julakanty') {
+    saveUserGems(400000);
+    return 400000;
+  }
+
+  let gems = parseInt(localStorage.getItem('userGems'), 10);
+  if (isNaN(gems)) {
+    gems = (profile && typeof profile.gems === 'number') ? profile.gems : 0;
+  } else if (profile && typeof profile.gems === 'number' && profile.gems > gems) {
+    gems = profile.gems;
+  }
+  return gems;
+}
 
     function saveUserGems(newBalance) {
       localStorage.setItem('userGems', newBalance.toString());
