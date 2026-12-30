@@ -4,6 +4,7 @@ const AVATARS = {
     name: 'Original Bolt',
     price: 1000,
     description: 'The classic blue and white lightning bolt emblem.',
+    theme: { accent: '#3b82f6', hover: '#2563eb', secondary: '#0ea5e9' },
     bg: 'linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%)',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -16,6 +17,7 @@ const AVATARS = {
     name: 'Rare Bolt',
     price: 3000,
     description: 'A vibrant green lightning bolt set against a bright yellow backdrop.',
+    theme: { accent: '#facc15', hover: '#eab308', secondary: '#22c55e' },
     bg: '#facc15',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -28,6 +30,7 @@ const AVATARS = {
     name: 'Legendary Bolt',
     price: 5200,
     description: 'A blazing hot red bolt striking through pure black.',
+    theme: { accent: '#ef4444', hover: '#dc2626', secondary: '#fca5a5' },
     bg: '#09090b',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -40,6 +43,7 @@ const AVATARS = {
     name: 'King Bolt',
     price: 14000,
     description: 'A royal deep blue bolt outlined in gold on a dark slate background.',
+    theme: { accent: '#facc15', hover: '#eab308', secondary: '#3b82f6' },
     bg: '#1e293b',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -52,6 +56,7 @@ const AVATARS = {
     name: 'Emperor Bolt',
     price: 26000,
     description: 'A lava orange bolt with a fiery, sizzling outline set against a deep bluish-black background.',
+    theme: { accent: '#f97316', hover: '#ea580c', secondary: '#fef08a' },
     bg: 'radial-gradient(circle at center, #0f172a 0%, #020617 100%)',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -71,6 +76,7 @@ const AVATARS = {
     name: 'Special Bolt',
     price: 37000,
     description: 'A gradient blue and green bolt shining over a rich turquoise background.',
+    theme: { accent: '#06b6d4', hover: '#0891b2', secondary: '#22c55e' },
     bg: 'linear-gradient(135deg, #06b6d4 0%, #14b8a6 100%)',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -89,6 +95,7 @@ const AVATARS = {
     name: 'The SAI Bolt',
     price: 140000,
     description: 'A fiery navy blue bolt crowned with a glowing star on a blazing cool red and ice-blue background.',
+    theme: { accent: '#f43f5e', hover: '#e11d48', secondary: '#38bdf8' },
     bg: 'linear-gradient(135deg, #e11d48 0%, #be123c 42%, #7dd3fc 75%, #e0f2fe 100%)',
     svg: `
       <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
@@ -115,4 +122,19 @@ function getAvatarData() {
 
 function saveAvatarData(data) {
   localStorage.setItem('saiAvatarData', JSON.stringify(data));
+  applyEquippedBoltTheme();
 }
+
+function applyEquippedBoltTheme() {
+  const data = getAvatarData();
+  const equippedId = data.equipped || 'original';
+  const bolt = AVATARS[equippedId] || AVATARS.original;
+  const root = document.documentElement;
+
+  root.style.setProperty('--accent', bolt.theme.accent);
+  root.style.setProperty('--accent-hover', bolt.theme.hover);
+  root.style.setProperty('--accent-secondary', bolt.theme.secondary);
+}
+
+// Automatically apply theme as soon as any page loads avatars.js
+document.addEventListener('DOMContentLoaded', applyEquippedBoltTheme);
