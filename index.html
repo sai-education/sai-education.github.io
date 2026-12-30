@@ -15,8 +15,20 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    :root {
+      /* Default Blue & Black Theme (Original Bolt) */
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-secondary: #38bdf8;
+    }
+
     * {
-      .logout-btn {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .logout-btn {
       background-color: transparent;
       color: #9ca3af;
       border: 1px solid #374151;
@@ -30,10 +42,6 @@
     .logout-btn:hover {
       color: #f87171;
       border-color: #f87171;
-    }
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
@@ -76,15 +84,16 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 0.85rem;
-      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .brand-name {
       font-size: 1.2rem;
       font-weight: 800;
-      color: #60a5fa;
+      color: var(--accent);
       letter-spacing: -0.02em;
+      transition: color 0.25s ease;
     }
 
     .nav-menu {
@@ -105,8 +114,8 @@
 
     .nav-menu a:hover,
     .nav-menu a.active {
-      background-color: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
+      background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
     }
 
     /* Main Content Area */
@@ -132,9 +141,10 @@
     .welcome-section h1 {
       font-size: 2.25rem;
       font-weight: 800;
-      color: #60a5fa;
+      color: var(--accent);
       margin-bottom: 0.3rem;
       letter-spacing: -0.02em;
+      transition: color 0.25s ease;
     }
 
     .welcome-section p {
@@ -168,7 +178,8 @@
     .gems-badge {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #38bdf8;
+      color: var(--accent-secondary);
+      transition: color 0.25s ease;
     }
 
     .profile-box {
@@ -180,31 +191,32 @@
     }
 
     .avatar-circle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.05rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  user-select: none;
-  overflow: hidden;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
 
-.avatar-circle:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
-}
+    .avatar-circle:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
 
     .profile-name {
       font-size: 0.9rem;
       font-weight: 700;
-      color: #cbd5e1;
+      color: var(--accent);
+      transition: color 0.25s ease;
     }
 
     /* Stats Bar (Points, Gems, Accuracy) Above Explore Subjects */
@@ -237,7 +249,8 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.6rem;
       font-weight: 800;
-      color: #60a5fa;
+      color: var(--accent);
+      transition: color 0.25s ease;
     }
 
     .stat-subtext {
@@ -267,24 +280,25 @@
       justify-content: space-between;
       background-color: #1b1f26;
       border: 1px solid #2a303c;
-      border-top: 4px solid #3b82f6;
+      border-top: 4px solid var(--accent-hover);
       border-radius: 12px;
       padding: 1.5rem;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.25s ease;
     }
 
     .subject-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-      border-color: #60a5fa;
+      border-color: var(--accent);
     }
 
     .subject-card h3 {
       font-size: 1.28rem;
       font-weight: 700;
-      color: #60a5fa;
+      color: var(--accent);
       margin-bottom: 0.6rem;
+      transition: color 0.25s ease;
     }
 
     .subject-card p {
@@ -297,7 +311,28 @@
     .card-link {
       font-size: 0.9rem;
       font-weight: 700;
-      color: #38bdf8;
+      color: var(--accent-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .course-card {
+      position: relative;
+    }
+
+    .new-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background-color: var(--accent-hover);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.25s ease;
     }
 
     @media (max-width: 768px) {
@@ -319,24 +354,6 @@
         padding: 1.5rem;
       }
     }
-  .course-card {
-      position: relative;
-    }
-
-    .new-badge {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background-color: #2563eb;
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-  </style>
   </style>
 </head>
 <body>
@@ -378,21 +395,15 @@
           <span class="date-text" id="current-date">Loading date...</span>
           <span class="gems-badge" id="top-gems-display">💎 0 Gems</span>
         </div>
-<div id="dashboard-avatar" class="avatar-circle" onclick="window.location.href='profile.html'" title="View Profile"></div>
-<span class="profile-name" id="profile-name-label">Sai</span>
-<button type="button" onclick="logout()" class="logout-btn">Log Out</button>
+        <div class="profile-box">
+             <div id="dashboard-avatar" class="avatar-circle" onclick="window.location.href='profile.html'" title="View Profile"></div>
+          <span class="profile-name" id="profile-name-label">Sai</span>
+          <button type="button" onclick="logout()" class="logout-btn">Log Out</button>
         </div>
       </div>
     </header>
-
-    <!-- Points, Gems, and Accuracy Row -->
+      <!-- Gems and Accuracy Row -->
     <section class="stats-bar" aria-label="Student Statistics">
-      <div class="stat-box">
-        <span class="stat-label">Points</span>
-        <span class="stat-value" id="points-display">0</span>
-        <span class="stat-subtext">Total XP earned</span>
-      </div>
-
       <div class="stat-box">
         <span class="stat-label">Gems</span>
         <span class="stat-value" id="gems-display">💎 0</span>
@@ -433,7 +444,9 @@
             <p>Explore life, earth, and physical sciences—from foundational concepts to advanced lab topics.</p>
           </div>
           <span class="card-link">Start Science &rarr;</span>
-<a href="history.html" class="subject-card">
+        </a>
+
+        <a href="history.html" class="subject-card">
           <div>
             <h3>History</h3>
             <p>Journey through world civilizations, US history, and key historical events across all eras.</p>
@@ -441,25 +454,25 @@
           <span class="card-link">Start History &rarr;</span>
         </a>
 
-       <a href="spelling.html" class="subject-card">
-      <div>
-        <h3>Spelling &amp; Vocabulary</h3>
-        <p>Build word mastery, phonics, roots, and definitions from basic spelling to advanced terms.</p>
-      </div>
-      <span class="card-link">Start Spelling &amp; Vocabulary &rarr;</span>
-    </a>
+        <a href="spelling.html" class="subject-card">
+          <div>
+            <h3>Spelling &amp; Vocabulary</h3>
+            <p>Build word mastery, phonics, roots, and definitions from basic spelling to advanced terms.</p>
+          </div>
+          <span class="card-link">Start Spelling &amp; Vocabulary &rarr;</span>
+        </a>
 
-    <a href="periodic-table.html" class="subject-card" style="position: relative;">
-      <span class="new-badge">NEW</span>
-      <div>
-        <h3>Periodic Table of Elements</h3>
-        <p>A deep understanding of every single element in the Periodic Table and it's uses.</p>
-      </div>
-      <span class="card-link">Start Course &rarr;</span>
-    </a>
+        <a href="periodic-table.html" class="subject-card" style="position: relative;">
+          <span class="new-badge">NEW</span>
+          <div>
+            <h3>Periodic Table of Elements</h3>
+            <p>A deep understanding of every single element in the Periodic Table and it's uses.</p>
+          </div>
+          <span class="card-link">Start Course &rarr;</span>
+        </a>
 
-  </div>
-</section>
+      </div>
+    </section>
   </main>
 
   <script src="avatars.js"></script>
@@ -527,7 +540,10 @@
         }
       }
 
-      // Apply equipped avatar from avatars.js if available
+      // Apply equipped avatar and theme from avatars.js if available
+      if (typeof applyEquippedBoltTheme === "function") {
+        applyEquippedBoltTheme();
+      }
       if (typeof getAvatarData === "function" && typeof AVATARS !== "undefined") {
         const data = getAvatarData();
         const equippedBolt = data.equipped ? AVATARS[data.equipped] : null;
@@ -543,10 +559,6 @@
           }
         }
       }
-
-      // Update Points Box
-      const pointsEl = document.getElementById("points-display");
-      if (pointsEl) pointsEl.textContent = points;
 
       // Update Gems Displays
       let syncedGems = parseInt(localStorage.getItem("userGems"), 10);
@@ -595,3 +607,4 @@
   </script>
 </body>
 </html>
+      
